@@ -2725,7 +2725,7 @@ const __ds_scope = {};
 </div>
 </sc-if>
 
-<input type="file" id="impfile" accept=".xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" sc-camel-on-change="{{ onImpFile }}" style="display:none">
+<input type="file" id="impfile" accept=".xlsx,.csv,.txt,image/*,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" multiple sc-camel-on-change="{{ onImpFile }}" style="display:none">
 <button sc-camel-on-click="{{ openImport }}" style="all:unset;box-sizing:border-box;width:100%;margin-top:14px;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:1px dashed var(--color-accent-600);cursor:pointer;min-height:56px" style-hover="background:color-mix(in srgb,var(--color-accent) 8%,transparent)">
 <svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"></path></svg>
 <span style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:500;color:var(--color-accent-300)">{{ s.upload }}</span><span style="font-size:12px;color:var(--color-neutral-400)">{{ s.uploadHint }}</span></span>
@@ -3006,6 +3006,14 @@ const __ds_scope = {};
 </div>
 </sc-if>
 
+<sc-if value="{{ ocrBusy }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:95;background:color-mix(in srgb,var(--color-bg) 92%,transparent);display:flex;align-items:center;justify-content:center;padding:28px;animation:mbFade .25s ease-out">
+<div style="max-width:320px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center">
+<div style="font-size:18px;font-weight:500">{{ ocrMsg }}</div>
+<div style="width:100%;height:6px;border-radius:3px;background:var(--color-neutral-800);overflow:hidden"><div style="height:100%;border-radius:3px;background:var(--color-accent);transition:width .25s;width:{{ ocrW }}"></div></div>
+<div style="font-size:13px;color:var(--color-neutral-400);font-variant-numeric:tabular-nums">{{ ocrPct }}</div>
+</div></div>
+</sc-if>
 <sc-if value="{{ instDone }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0;z-index:90;background:var(--color-bg);display:flex;align-items:center;justify-content:center;padding:28px;animation:mbFade .3s ease-out">
 <div style="max-width:340px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;animation:mbPop .45s cubic-bezier(.34,1.4,.64,1)">
@@ -3120,8 +3128,8 @@ function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function seed(){return {profiles:[]}}
 const T={
-ro:{app:'Monitor Buget',homeLead:'Alege cum vrei să-ți urmărești banii.',personal:'Personal',household:'Gospodărie',personalDesc:'Veniturile și cheltuielile tale, pe profile separate.',householdDesc:'Mai mulți membri, cu totaluri comune și defalcare pe persoană.',homeFoot:'Datele rămân pe acest dispozitiv.',curPh:'ex. CHF',bkH:'Copie de siguranță',bkHint:'Salvează datele într-un fișier, ca să nu le pierzi dacă ștergi datele browserului sau schimbi telefonul.',bkExp:'Exportă backup',bkImp:'Importă backup',okExport:'Backup descărcat.',okRestore:'Datele au fost restaurate.',errBackup:'Fișier de backup invalid.',restoreT:'Restaurezi backup-ul?',restoreQ:'Datele de pe acest dispozitiv vor fi înlocuite cu cele din fișier.',restoreYes:'Da, restaurează',errImp:'Nu am putut citi extrasul. Verifică să fie .xlsx sau .csv, cu coloane de dată și sumă.',impFlip:'Inversează venituri / cheltuieli',instT:'Instalează aplicația',instBtn:'Instalează acum',clsT:'Aplicația e instalată',clsTxt:'Închide-o o singură dată și redeschide-o de pe iconița ei, ca să pornească corect.',clsBtn:'Închide aplicația',clsTxt2:'Dacă nu s-a închis singură, glisează-o din aplicațiile recente și deschide-o de pe iconița ei.',clsOk:'Am înțeles',instDoneT:'Aplicația a fost instalată',instDoneTxt:'Aplicația se închide acum. Redeschide-o de pe iconița ei din ecranul principal.',instDoneClosed:'Poți închide această filă. Deschide aplicația de pe iconița ei din ecranul principal.',instClose:'Închide acum',instBip:'Apasă butonul de mai jos și aplicația se adaugă pe ecranul principal.',instOk:'Am înțeles',instAnd:'Ca să vezi aplicația corect, deschide meniul ⋮ al browserului și apasă „Instalează și creează o comandă rapidă”.',instIos:'Ca să vezi aplicația corect, apasă Partajează și alege „Adaugă pe ecranul principal”.',home:'Acasă',listH_personal:'Profile personale',listH_household:'Gospodării',listL_personal:'Alege un profil sau creează unul nou.',listL_household:'Alege o gospodărie sau creează una nouă.',new_personal:'Profil nou',new_household:'Gospodărie nouă',empty:'Încă nu ai creat niciunul. Apasă butonul de mai jos.',name:'Nume',ph_personal:'ex. Rareș',ph_household:'ex. Casa',membersLbl:'Membri (separați prin virgulă)',phMembers:'ex. Eu, Rareș',currencies:'Monede',create:'Creează',cancel:'Anulează',income:'Venituri',expenses:'Cheltuieli',balance:'Sold',savings:'Economii',allTime:'Toată perioada',overview:'Buget',history:'Istoric',charts:'Grafice',account:'Cont',accValue:'Valoarea contului',accChange:'Variație în lună',accNote:'Valoarea contului = venituri − cheltuieli, adunate lună de lună de la prima tranzacție.',settings:'Setări',addTx:'Adaugă tranzacție',editTx:'Editează tranzacția',tExpense:'Cheltuială',tIncome:'Venit',amount:'Sumă',date:'Data',category:'Categorie',newCat:'+ Categorie nouă',newCatPh:'Numele categoriei noi',member:'Membru',common:'Comun',note:'Notă (opțional)',add:'Adaugă',saveChanges:'Salvează modificările',save:'Salvează',del:'Șterge',delQ:'Ștergi tranzacția?',yesDel:'Da, șterge',upload:'Încarcă extras de cont',uploadHint:'.xlsx sau .csv · rămâne pe dispozitiv',impTitle:'Import extras de cont',impLead:'Am citit {n} rânduri și am sugerat categorii. Debifează ce nu vrei și apasă pe o categorie ca s-o schimbi.',impSel:'{n} din {t} selectate · venituri {i} · cheltuieli {e}',impBtn:'Importă {n} tranzacții',impDup:' · Există deja',impDone:'Gata, am importat {n} tranzacții.',openMonth:'Deschide {m}',byMonth:'Pe luni',pctLeft:'{p}% din venit rămas',spent:'{p}% din venit cheltuit',resetMonth:'Resetează luna',resetT:'Resetezi {m}?',resetQ:'Se șterg toate cele {n} tranzacții din această lună, iar valorile devin 0.',resetYes:'Da, resetează',emptyMonth:'Nicio tranzacție în {m}. Apasă + ca să adaugi prima.',emptyAll:'Nicio tranzacție încă. Apasă + ca să adaugi prima.',histLead:'Fiecare lună cu tranzacții. Apasă pe o lună ca să o deschizi.',histEmpty:'Lunile apar după ce adaugi prima tranzacție.',transactions:'Tranzacții',byMember:'Pe membri',membersH:'Membri',addMember:'Membru nou',customCats:'Categorii proprii',noCustom:'Le creezi din formular, cu „+ Categorie nouă”.',language:'Limbă',danger:'Zonă periculoasă',delProf_personal:'Șterge acest profil',delProf_household:'Șterge această gospodărie',delProfT:'Ștergi „{n}”?',delProfQ:'Se șterg profilul și toate tranzacțiile lui.',delMemT:'Ștergi membrul {n}?',delMemQ:'Tranzacțiile lui trec la „Comun”.',okAdded:'Tranzacția a fost adăugată.',okSaved:'Modificările au fost salvate.',okDeleted:'Tranzacția a fost ștearsă.',okRenamed:'Numele a fost salvat.',errAmount:'Introdu o sumă mai mare ca 0.',errDate:'Alege o dată.',errName:'Scrie un nume.',errMember:'Adaugă cel puțin un membru.',errCat:'Scrie numele categoriei noi.',errCur:'Alege cel puțin o monedă.',errCurLast:'Trebuie să rămână cel puțin o monedă.',errCurTx:'{c} are tranzacții și nu poate fi scoasă.',back:'Înapoi',noYear:'Nicio tranzacție în această perioadă.',demoFile:'extras_cont_exemplu.xlsx',txN:'{n} tranzacții',tx1:'1 tranzacție',thisMonth:'luna aceasta',kInc:'venit',kExp:'cheltuială'},
-en:{app:'Budget Monitor',homeLead:'Choose how you want to track your money.',personal:'Personal',household:'Household',personalDesc:'Your own income and expenses, in separate profiles.',householdDesc:'Several members, with shared totals and a breakdown per person.',homeFoot:'Your data stays on this device.',curPh:'e.g. CHF',bkH:'Backup',bkHint:'Save your data to a file so you do not lose it if browser data is cleared or you change phone.',bkExp:'Export backup',bkImp:'Import backup',okExport:'Backup downloaded.',okRestore:'Data restored.',errBackup:'Invalid backup file.',restoreT:'Restore backup?',restoreQ:'Data on this device will be replaced with the data from the file.',restoreYes:'Yes, restore',errImp:'Could not read the statement. Make sure it is .xlsx or .csv with date and amount columns.',impFlip:'Swap income / expenses',instT:'Install the app',instBtn:'Install now',clsT:'App installed',clsTxt:'Close it once and reopen it from its icon so it starts properly.',clsBtn:'Close the app',clsTxt2:'If it did not close by itself, swipe it away from recent apps and open it from its icon.',clsOk:'Got it',instDoneT:'App installed',instDoneTxt:'The app is closing now. Reopen it from its icon on your home screen.',instDoneClosed:'You can close this tab. Open the app from its icon on your home screen.',instClose:'Close now',instBip:'Tap the button below and the app is added to your home screen.',instOk:'Got it',instAnd:'To see the app properly, open the browser ⋮ menu and tap “Install and create shortcut”.',instIos:'To see the app properly, tap Share and choose “Add to Home Screen”.',home:'Home',listH_personal:'Personal profiles',listH_household:'Households',listL_personal:'Pick a profile or create a new one.',listL_household:'Pick a household or create a new one.',new_personal:'New profile',new_household:'New household',empty:"You haven't created any yet. Use the button below.",name:'Name',ph_personal:'e.g. Alex',ph_household:'e.g. Home',membersLbl:'Members (comma-separated)',phMembers:'e.g. Me, Alex',currencies:'Currencies',create:'Create',cancel:'Cancel',income:'Income',expenses:'Expenses',balance:'Balance',savings:'Savings',allTime:'All time',overview:'Budget',history:'History',charts:'Charts',account:'Account',accValue:'Account value',accChange:'Change in month',accNote:'Account value = income − expenses, added up month by month since the first transaction.',settings:'Settings',addTx:'Add transaction',editTx:'Edit transaction',tExpense:'Expense',tIncome:'Income',amount:'Amount',date:'Date',category:'Category',newCat:'+ New category',newCatPh:'New category name',member:'Member',common:'Shared',note:'Note (optional)',add:'Add',saveChanges:'Save changes',save:'Save',del:'Delete',delQ:'Delete this transaction?',yesDel:'Yes, delete',upload:'Upload bank statement',uploadHint:'.xlsx or .csv · stays on your device',impTitle:'Statement import',impLead:'{n} rows read, with suggested categories. Untick what you don’t want and tap a category to change it.',impSel:'{n} of {t} selected · income {i} · expenses {e}',impBtn:'Import {n} transactions',impDup:' · Already added',impDone:'Done, {n} transactions imported.',openMonth:'Open {m}',byMonth:'By month',pctLeft:'{p}% of income left',spent:'{p}% of income spent',resetMonth:'Reset month',resetT:'Reset {m}?',resetQ:'All {n} transactions in this month will be deleted and the values become 0.',resetYes:'Yes, reset',emptyMonth:'No transactions in {m}. Tap + to add the first one.',emptyAll:'No transactions yet. Tap + to add the first one.',histLead:'Every month with transactions. Tap a month to open it.',histEmpty:'Months appear after you add the first transaction.',transactions:'Transactions',byMember:'By member',membersH:'Members',addMember:'New member',customCats:'Custom categories',noCustom:'Create them from the form with “+ New category”.',language:'Language',danger:'Danger zone',delProf_personal:'Delete this profile',delProf_household:'Delete this household',delProfT:'Delete “{n}”?',delProfQ:'The profile and all its transactions will be deleted.',delMemT:'Remove {n}?',delMemQ:'Their transactions move to “Shared”.',okAdded:'Transaction added.',okSaved:'Changes saved.',okDeleted:'Transaction deleted.',okRenamed:'Name saved.',errAmount:'Enter an amount greater than 0.',errDate:'Pick a date.',errName:'Enter a name.',errMember:'Add at least one member.',errCat:'Enter the new category name.',errCur:'Pick at least one currency.',errCurLast:'At least one currency must remain.',errCurTx:'{c} has transactions and cannot be removed.',back:'Back',noYear:'No transactions in this period.',demoFile:'statement_sample.xlsx',txN:'{n} transactions',tx1:'1 transaction',thisMonth:'this month',kInc:'income',kExp:'expense'}
+ro:{app:'Monitor Buget',homeLead:'Alege cum vrei să-ți urmărești banii.',personal:'Personal',household:'Gospodărie',personalDesc:'Veniturile și cheltuielile tale, pe profile separate.',householdDesc:'Mai mulți membri, cu totaluri comune și defalcare pe persoană.',homeFoot:'Datele rămân pe acest dispozitiv.',curPh:'ex. CHF',ocrLoad:'Pregătesc citirea pozei…',ocrRead:'Citesc poza {i} din {n}…',ocrNote:'Import poză',ocrCat:'Import poză',ocrLead:'Am citit {n} luni din poză, ca totaluri de venituri și cheltuieli. Verifică sumele înainte de import.',ocrWarn:'Nu am putut citi complet: {m}.',errOcrNone:'Nu am găsit luni cu venituri și cheltuieli în poză.',errOcr:'Nu am putut citi poza. Încearcă o poză mai clară.',errOcrNet:'Citirea pozelor are nevoie de internet prima dată.',bkH:'Copie de siguranță',bkHint:'Salvează datele într-un fișier, ca să nu le pierzi dacă ștergi datele browserului sau schimbi telefonul.',bkExp:'Exportă backup',bkImp:'Importă backup',okExport:'Backup descărcat.',okRestore:'Datele au fost restaurate.',errBackup:'Fișier de backup invalid.',restoreT:'Restaurezi backup-ul?',restoreQ:'Datele de pe acest dispozitiv vor fi înlocuite cu cele din fișier.',restoreYes:'Da, restaurează',errImp:'Nu am putut citi extrasul. Verifică să fie .xlsx sau .csv, cu coloane de dată și sumă.',impFlip:'Inversează venituri / cheltuieli',instT:'Instalează aplicația',instBtn:'Instalează acum',clsT:'Aplicația e instalată',clsTxt:'Închide-o o singură dată și redeschide-o de pe iconița ei, ca să pornească corect.',clsBtn:'Închide aplicația',clsTxt2:'Dacă nu s-a închis singură, glisează-o din aplicațiile recente și deschide-o de pe iconița ei.',clsOk:'Am înțeles',instDoneT:'Aplicația a fost instalată',instDoneTxt:'Aplicația se închide acum. Redeschide-o de pe iconița ei din ecranul principal.',instDoneClosed:'Poți închide această filă. Deschide aplicația de pe iconița ei din ecranul principal.',instClose:'Închide acum',instBip:'Apasă butonul de mai jos și aplicația se adaugă pe ecranul principal.',instOk:'Am înțeles',instAnd:'Ca să vezi aplicația corect, deschide meniul ⋮ al browserului și apasă „Instalează și creează o comandă rapidă”.',instIos:'Ca să vezi aplicația corect, apasă Partajează și alege „Adaugă pe ecranul principal”.',home:'Acasă',listH_personal:'Profile personale',listH_household:'Gospodării',listL_personal:'Alege un profil sau creează unul nou.',listL_household:'Alege o gospodărie sau creează una nouă.',new_personal:'Profil nou',new_household:'Gospodărie nouă',empty:'Încă nu ai creat niciunul. Apasă butonul de mai jos.',name:'Nume',ph_personal:'ex. Rareș',ph_household:'ex. Casa',membersLbl:'Membri (separați prin virgulă)',phMembers:'ex. Eu, Rareș',currencies:'Monede',create:'Creează',cancel:'Anulează',income:'Venituri',expenses:'Cheltuieli',balance:'Sold',savings:'Economii',allTime:'Toată perioada',overview:'Buget',history:'Istoric',charts:'Grafice',account:'Cont',accValue:'Valoarea contului',accChange:'Variație în lună',accNote:'Valoarea contului = venituri − cheltuieli, adunate lună de lună de la prima tranzacție.',settings:'Setări',addTx:'Adaugă tranzacție',editTx:'Editează tranzacția',tExpense:'Cheltuială',tIncome:'Venit',amount:'Sumă',date:'Data',category:'Categorie',newCat:'+ Categorie nouă',newCatPh:'Numele categoriei noi',member:'Membru',common:'Comun',note:'Notă (opțional)',add:'Adaugă',saveChanges:'Salvează modificările',save:'Salvează',del:'Șterge',delQ:'Ștergi tranzacția?',yesDel:'Da, șterge',upload:'Încarcă extras sau poze',uploadHint:'.xlsx, .csv sau poze · rămâne pe dispozitiv',impTitle:'Import extras de cont',impLead:'Am citit {n} rânduri și am sugerat categorii. Debifează ce nu vrei și apasă pe o categorie ca s-o schimbi.',impSel:'{n} din {t} selectate · venituri {i} · cheltuieli {e}',impBtn:'Importă {n} tranzacții',impDup:' · Există deja',impDone:'Gata, am importat {n} tranzacții.',openMonth:'Deschide {m}',byMonth:'Pe luni',pctLeft:'{p}% din venit rămas',spent:'{p}% din venit cheltuit',resetMonth:'Resetează luna',resetT:'Resetezi {m}?',resetQ:'Se șterg toate cele {n} tranzacții din această lună, iar valorile devin 0.',resetYes:'Da, resetează',emptyMonth:'Nicio tranzacție în {m}. Apasă + ca să adaugi prima.',emptyAll:'Nicio tranzacție încă. Apasă + ca să adaugi prima.',histLead:'Fiecare lună cu tranzacții. Apasă pe o lună ca să o deschizi.',histEmpty:'Lunile apar după ce adaugi prima tranzacție.',transactions:'Tranzacții',byMember:'Pe membri',membersH:'Membri',addMember:'Membru nou',customCats:'Categorii proprii',noCustom:'Le creezi din formular, cu „+ Categorie nouă”.',language:'Limbă',danger:'Zonă periculoasă',delProf_personal:'Șterge acest profil',delProf_household:'Șterge această gospodărie',delProfT:'Ștergi „{n}”?',delProfQ:'Se șterg profilul și toate tranzacțiile lui.',delMemT:'Ștergi membrul {n}?',delMemQ:'Tranzacțiile lui trec la „Comun”.',okAdded:'Tranzacția a fost adăugată.',okSaved:'Modificările au fost salvate.',okDeleted:'Tranzacția a fost ștearsă.',okRenamed:'Numele a fost salvat.',errAmount:'Introdu o sumă mai mare ca 0.',errDate:'Alege o dată.',errName:'Scrie un nume.',errMember:'Adaugă cel puțin un membru.',errCat:'Scrie numele categoriei noi.',errCur:'Alege cel puțin o monedă.',errCurLast:'Trebuie să rămână cel puțin o monedă.',errCurTx:'{c} are tranzacții și nu poate fi scoasă.',back:'Înapoi',noYear:'Nicio tranzacție în această perioadă.',demoFile:'extras_cont_exemplu.xlsx',txN:'{n} tranzacții',tx1:'1 tranzacție',thisMonth:'luna aceasta',kInc:'venit',kExp:'cheltuială'},
+en:{app:'Budget Monitor',homeLead:'Choose how you want to track your money.',personal:'Personal',household:'Household',personalDesc:'Your own income and expenses, in separate profiles.',householdDesc:'Several members, with shared totals and a breakdown per person.',homeFoot:'Your data stays on this device.',curPh:'e.g. CHF',ocrLoad:'Getting the photo reader ready…',ocrRead:'Reading photo {i} of {n}…',ocrNote:'Photo import',ocrCat:'Photo import',ocrLead:'Read {n} months from the photo, as income and expense totals. Check the amounts before importing.',ocrWarn:'Could not fully read: {m}.',errOcrNone:'No months with income and expenses found in the photo.',errOcr:'Could not read the photo. Try a clearer one.',errOcrNet:'Reading photos needs internet the first time.',bkH:'Backup',bkHint:'Save your data to a file so you do not lose it if browser data is cleared or you change phone.',bkExp:'Export backup',bkImp:'Import backup',okExport:'Backup downloaded.',okRestore:'Data restored.',errBackup:'Invalid backup file.',restoreT:'Restore backup?',restoreQ:'Data on this device will be replaced with the data from the file.',restoreYes:'Yes, restore',errImp:'Could not read the statement. Make sure it is .xlsx or .csv with date and amount columns.',impFlip:'Swap income / expenses',instT:'Install the app',instBtn:'Install now',clsT:'App installed',clsTxt:'Close it once and reopen it from its icon so it starts properly.',clsBtn:'Close the app',clsTxt2:'If it did not close by itself, swipe it away from recent apps and open it from its icon.',clsOk:'Got it',instDoneT:'App installed',instDoneTxt:'The app is closing now. Reopen it from its icon on your home screen.',instDoneClosed:'You can close this tab. Open the app from its icon on your home screen.',instClose:'Close now',instBip:'Tap the button below and the app is added to your home screen.',instOk:'Got it',instAnd:'To see the app properly, open the browser ⋮ menu and tap “Install and create shortcut”.',instIos:'To see the app properly, tap Share and choose “Add to Home Screen”.',home:'Home',listH_personal:'Personal profiles',listH_household:'Households',listL_personal:'Pick a profile or create a new one.',listL_household:'Pick a household or create a new one.',new_personal:'New profile',new_household:'New household',empty:"You haven't created any yet. Use the button below.",name:'Name',ph_personal:'e.g. Alex',ph_household:'e.g. Home',membersLbl:'Members (comma-separated)',phMembers:'e.g. Me, Alex',currencies:'Currencies',create:'Create',cancel:'Cancel',income:'Income',expenses:'Expenses',balance:'Balance',savings:'Savings',allTime:'All time',overview:'Budget',history:'History',charts:'Charts',account:'Account',accValue:'Account value',accChange:'Change in month',accNote:'Account value = income − expenses, added up month by month since the first transaction.',settings:'Settings',addTx:'Add transaction',editTx:'Edit transaction',tExpense:'Expense',tIncome:'Income',amount:'Amount',date:'Date',category:'Category',newCat:'+ New category',newCatPh:'New category name',member:'Member',common:'Shared',note:'Note (optional)',add:'Add',saveChanges:'Save changes',save:'Save',del:'Delete',delQ:'Delete this transaction?',yesDel:'Yes, delete',upload:'Upload statement or photos',uploadHint:'.xlsx, .csv or photos · stays on your device',impTitle:'Statement import',impLead:'{n} rows read, with suggested categories. Untick what you don’t want and tap a category to change it.',impSel:'{n} of {t} selected · income {i} · expenses {e}',impBtn:'Import {n} transactions',impDup:' · Already added',impDone:'Done, {n} transactions imported.',openMonth:'Open {m}',byMonth:'By month',pctLeft:'{p}% of income left',spent:'{p}% of income spent',resetMonth:'Reset month',resetT:'Reset {m}?',resetQ:'All {n} transactions in this month will be deleted and the values become 0.',resetYes:'Yes, reset',emptyMonth:'No transactions in {m}. Tap + to add the first one.',emptyAll:'No transactions yet. Tap + to add the first one.',histLead:'Every month with transactions. Tap a month to open it.',histEmpty:'Months appear after you add the first transaction.',transactions:'Transactions',byMember:'By member',membersH:'Members',addMember:'New member',customCats:'Custom categories',noCustom:'Create them from the form with “+ New category”.',language:'Language',danger:'Danger zone',delProf_personal:'Delete this profile',delProf_household:'Delete this household',delProfT:'Delete “{n}”?',delProfQ:'The profile and all its transactions will be deleted.',delMemT:'Remove {n}?',delMemQ:'Their transactions move to “Shared”.',okAdded:'Transaction added.',okSaved:'Changes saved.',okDeleted:'Transaction deleted.',okRenamed:'Name saved.',errAmount:'Enter an amount greater than 0.',errDate:'Pick a date.',errName:'Enter a name.',errMember:'Add at least one member.',errCat:'Enter the new category name.',errCur:'Pick at least one currency.',errCurLast:'At least one currency must remain.',errCurTx:'{c} has transactions and cannot be removed.',back:'Back',noYear:'No transactions in this period.',demoFile:'statement_sample.xlsx',txN:'{n} transactions',tx1:'1 transaction',thisMonth:'this month',kInc:'income',kExp:'expense'}
 };
 const KEYWORDS={
   income:[
@@ -3324,6 +3332,71 @@ function suggestCat(p,type,desc){
   for(var i=0;i<list.length;i++) if(list[i][0].test(n)) return list[i][1];
   return UNCAT;
 }
+const OCR_MONTHS={ian:1,jan:1,feb:2,mar:3,apr:4,mai:5,may:5,iun:6,jun:6,iul:7,jul:7,aug:8,sep:9,oct:10,noi:11,nov:11,dec:12};
+function ocrNum(s){
+  const m=String(s).match(/(-|−|–)?\s*(\d[\d.,\s]*\d|\d)/);if(!m)return null;
+  let t=m[2].replace(/\s/g,'');const neg=!!m[1];
+  const lastC=t.lastIndexOf(','),lastD=t.lastIndexOf('.'),sep=Math.max(lastC,lastD);
+  if(sep>=0&&t.length-sep-1<=2&&t.length-sep-1>=1){t=t.slice(0,sep).replace(/[.,]/g,'')+'.'+t.slice(sep+1)}else t=t.replace(/[.,]/g,'');
+  const v=parseFloat(t);return isFinite(v)?(neg?-v:v):null;
+}
+function parseOcrMonths(text){
+  const lines=String(text).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),blocks=[];let cur=null;
+  for(const ln of lines){
+    const hm=ln.match(/^([A-Za-zĂÂÎȘȚŞŢăâîșțşţ|1]{3,12})\.?\s+(20\d\d)\b/);
+    if(hm){let w=hm[1].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(/^[l1|]/.test(w))w='i'+w.slice(1);const mo=OCR_MONTHS[w.slice(0,3)];
+      if(mo){cur={ym:hm[2]+'-'+String(mo).padStart(2,'0'),inc:null,exp:null,tot:null};blocks.push(cur);continue}}
+    if(!cur)continue;
+    const low=ln.toLowerCase();
+    const num=ocrNum(ln.replace(/^[^:]*:/,''));
+    if(num==null)continue;
+    if(/^(venit|incom|intr)/.test(low))cur.inc=cur.inc==null?Math.abs(num):cur.inc;
+    else if(/^(chelt|expens|spend|ieș|iesir|plat)/.test(low))cur.exp=cur.exp==null?Math.abs(num):cur.exp;
+    else if(/^(total|sold|balan|net)/.test(low))cur.tot=cur.tot==null?num:cur.tot;
+  }
+  const r2=x=>Math.round(x*100)/100,out=[],warn=[];
+  for(const b of blocks){
+    let {inc,exp,tot}=b;
+    if(inc==null&&exp!=null&&tot!=null)inc=r2(tot+exp);
+    if(exp==null&&inc!=null&&tot!=null)exp=r2(Math.max(0,inc-tot));
+    if(inc==null&&exp==null&&tot!=null){if(tot>=0)inc=tot,exp=0;else inc=0,exp=-tot}
+    if(inc==null||exp==null){warn.push(b.ym);continue}
+    out.push({ym:b.ym,inc,exp});
+  }
+  return {months:out,warn};
+}
+
+function loadTesseract(){
+  return new Promise((res,rej)=>{
+    if(window.Tesseract)return res(window.Tesseract);
+    const el=document.createElement('script');el.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    el.onload=()=>window.Tesseract?res(window.Tesseract):rej(new Error('net'));el.onerror=()=>rej(new Error('net'));
+    document.head.appendChild(el);
+  });
+}
+function prepImage(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      try{
+        const sc=img.width<1400?Math.min(2,1400/img.width):1,w=Math.round(img.width*sc),h=Math.round(img.height*sc);
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});
+        cx.drawImage(img,0,0,w,h);const d=cx.getImageData(0,0,w,h),a=d.data;let sum=0;const n=w*h;
+        for(let i=0;i<a.length;i+=4){const g=0.299*a[i]+0.587*a[i+1]+0.114*a[i+2];a[i]=g;sum+=g}
+        const inv=sum/n<110;
+        for(let i=0;i<a.length;i+=4){let g=a[i];if(inv)g=255-g;const v=g<155?0:255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}
+        cx.putImageData(d,0,0);URL.revokeObjectURL(url);res(cv);
+      }catch(e){URL.revokeObjectURL(url);rej(e)}
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'))};img.src=url;
+  });
+}
+async function ocrFile(file,onProgress){
+  const cv=await prepImage(file);
+  const T=await loadTesseract();
+  const worker=await T.createWorker('eng',1,{logger:m=>{if(m&&typeof m.progress==='number')onProgress(m.progress,m.status)}});
+  try{const r=await worker.recognize(cv);return r.data.text||''}finally{try{await worker.terminate()}catch(e){}}
+}
 function buildRows(p,cur,imp){
   var g=imp.grid,m=imp.map,out=[],exist={};
   p.tx.forEach(function(x){ if((x.cur||'RON')!==cur) return; exist[x.type+'|'+x.date+'|'+x.amount.toFixed(2)+'|'+String(x.note||'').toLowerCase().trim()]=true;});
@@ -3512,6 +3585,29 @@ class Component extends DCLogic {
     this.state.db.profiles.push(p);this.dismiss(()=>{this.commit({sheet:null});this.openProfile(p.id)});
   }
   openImport(){const el=document.getElementById('impfile');if(el)el.click()}
+  async handleImage(files){
+    const p=this.cur(),s=this.s();if(!p)return;
+    this.setState({ocr:{pct:0,msg:s.ocrLoad}});
+    try{
+      const found=new Map(),warn=[];
+      for(let i=0;i<files.length;i++){
+        const text=await ocrFile(files[i],(pr,status)=>this.setState({ocr:{pct:Math.round((i+pr)/files.length*100),msg:/recogniz/i.test(status||'')?fill(s.ocrRead,{i:i+1,n:files.length}):s.ocrLoad}}));
+        const r=parseOcrMonths(text);
+        r.months.forEach(m=>{if(!found.has(m.ym))found.set(m.ym,m)});
+        r.warn.forEach(w=>{if(warn.indexOf(w)<0)warn.push(w)});
+      }
+      const months=Array.from(found.values()).sort((a,b)=>a.ym<b.ym?-1:1),c=this.cc(p),rows=[];
+      months.forEach(mo=>[['income',mo.inc],['expense',mo.exp]].forEach(([type,amt])=>{
+        if(!(amt>0))return;
+        const dup=p.tx.some(x=>x.type===type&&(x.cur||'RON')===c&&x.date.slice(0,7)===mo.ym&&Math.abs(x.amount-amt)<0.005&&(x.note||'').indexOf(s.ocrNote)===0);
+        rows.push({desc:s.ocrNote+' · '+this.mLabel(mo.ym),type,amount:amt,date:mo.ym+'-01',cat:s.ocrCat,on:!dup,dup});
+      }));
+      if(!rows.length){this.setState({ocr:null});return this.flash(s.errOcrNone)}
+      const miss=warn.filter(w=>!found.has(w));
+      const lead=fill(s.ocrLead,{n:months.length})+(miss.length?' '+fill(s.ocrWarn,{m:miss.map(w=>this.mLabel(w)).join(', ')}):'');
+      this.setState({ocr:null,imp:{rows,edit:-1,done:null,file:files.length>1?files.length+' x':files[0].name,lead}},()=>this.top());
+    }catch(e){this.setState({ocr:null});this.flash(e&&e.message==='net'?s.errOcrNet:s.errOcr)}
+  }
   async handleFile(file){
     const p=this.cur();if(!p||!file)return;
     try{
@@ -3525,7 +3621,12 @@ class Component extends DCLogic {
       this.setState({imp:{rows,edit:-1,done:null,file:file.name}},()=>this.top());
     }catch(e){this.flash(this.s().errImp)}
   }
-  onImpFile(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(f)this.handleFile(f)}
+  onImpFile(e){
+    const fs=Array.from(e.target.files||[]);e.target.value='';if(!fs.length)return;
+    const isImg=f=>/^image\//.test(f.type)||/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name);
+    const imgs=fs.filter(isImg);
+    if(imgs.length)this.handleImage(imgs);else this.handleFile(fs[0]);
+  }
   flipImp(){const p=this.cur();this.setImp(m=>{m.rows.forEach(r=>{r.type=r.type==='income'?'expense':'income';r.cat=suggestCat(p,r.type,r.desc)})})}
   exportData(){
     const s=this.s();
@@ -3716,7 +3817,7 @@ class Component extends DCLogic {
         v.delProfLabel=s['delProf_'+p.type];
         v.askDeleteProfile=()=>this.setState({dlg:{title:fill(s.delProfT,{n:p.name}),body:s.delProfQ,yes:s.yesDel,run:()=>{st.db.profiles=st.db.profiles.filter(z=>z.id!==p.id);this.commit();this.go({screen:'list',kind:p.type,pid:null})}}})
       }
-      v.impOpen=inImp;v.impFile=inImp?(st.imp.file||''):'';v.impLeadText=inImp?fill(s.impLead,{n:st.imp.rows.length}):'';
+      v.impOpen=inImp;v.impFile=inImp?(st.imp.file||''):'';v.impLeadText=inImp?(st.imp.lead||fill(s.impLead,{n:st.imp.rows.length})):'';v.ocrBusy=!!st.ocr;v.ocrPct=st.ocr?st.ocr.pct+'%':'';v.ocrMsg=st.ocr?st.ocr.msg:'';v.ocrW=st.ocr?st.ocr.pct+'%':'0%';
       if(inImp){
         const imp=st.imp;v.impDone=!!imp.done;v.impReview=!imp.done;v.impBack=()=>this.nav({imp:null},{keepScroll:true});
         if(imp.done){v.impDoneText=fill(s.impDone,{n:imp.done.n});v.impOpenLabel=fill(s.openMonth,{m:this.mLabel(imp.done.month)});v.impOpenMonth=()=>this.go({tab:'overview',month:imp.done.month,all:false})}
